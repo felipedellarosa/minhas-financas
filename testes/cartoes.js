@@ -1,0 +1,13 @@
+// Adicionar cartão direto na área Cartões, com avisos, e usar o cartão novo num gasto.
+const P=require('./pagina');const {chromium}=require('playwright-core'),http=require('http'),fs=require('fs');
+(async()=>{const sv=http.createServer((q,r)=>{r.setHeader('content-type','text/html;charset=utf-8');r.end(fs.readFileSync(P.arquivo))}).listen(0),U='http://localhost:'+sv.address().port+'/',b=await chromium.launch({...P.navegador,args:['--no-sandbox']}),E=[];
+await Promise.all([['pc',1280,900],['cel',390,844],['estreito',320,640]].map(async([nm,width,height])=>{const p=await(await b.newContext({viewport:{width,height}})).newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>E.push(e.message));
+const w=()=>p.waitForTimeout(250),ok=(n,v,x='')=>console.log(v?'ok':'FALHA',nm,n,v?'':x),cards=()=>p.evaluate(()=>JSON.parse(localStorage['minhas-financas']).config.cards.map(c=>c.n)),add=async n=>{await p.click('#kadd');await p.fill('#kname',n);await p.click('#ksave');await w()};
+await p.goto(U+'#contas');await w();ok('botão aparece sem rolar',await p.evaluate(()=>{const r=document.getElementById('kadd').getBoundingClientRect();return r.width>0&&r.bottom<innerHeight&&r.right<=innerWidth}));await p.screenshot({path:`${P.fotos}/cartoes-${nm}.png`});
+await p.click('#kadd');await p.click('#ksave');ok('nome vazio avisa',/Escreva o nome/.test(await p.innerText('#kerr')));await p.fill('#kname','nubank');await p.click('#ksave');ok('repetido avisa',/já tem/.test(await p.innerText('#kerr')));await p.waitForTimeout(300);await p.screenshot({path:`${P.fotos}/cartao-novo-${nm}.png`});await p.click('#kcan');
+await add('C6');ok('salva o cartão',(await cards()).join()=='Inter,Nubank,C6',(await cards()).join());ok('aparece na área',/C6/.test(await p.innerText('#cards')));
+await p.evaluate(()=>document.getElementById('add').click());await p.fill('#val','50');await p.locator('#pay label',{hasText:'C6'}).click();await p.click('#tsave');await w();ok('gasto entra no cartão novo',/50,00/.test(await p.innerText('#cards')));
+await p.click('#kadd');await p.click('#kedit');await w();ok('leva para mudar ou remover',await p.locator('#ck input').first().isVisible());for(let i=0;i<3;i++)await p.locator('#ck .rm').first().click();await p.click('#csave');await w();ok('sem cartões avisa',(await cards()).length==0);
+await p.reload();await w();await add('Outro');ok('adiciona depois de remover todos',(await cards()).join()=='Outro');ok('cabe na tela',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await p.evaluate(()=>{location.hash='inicio'});await w();ok('botão também no Início',await p.isVisible('#kadd'));
+}));console.log('erros de página:',E.length,E.join('|'));await b.close();sv.close()})().catch(e=>{console.log(e);process.exit(1)});
