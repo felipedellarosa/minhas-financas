@@ -57,15 +57,18 @@ Os dados ficam no navegador. Limpar os dados do navegador apaga tudo, então bai
 | Nubank, conta e fatura | CSV ou OFX |
 | Inter, conta e fatura | CSV ou OFX |
 | Mercado Pago, conta | CSV |
-| Outros bancos | OFX, ou CSV com data, descrição e valor |
+| Outros bancos | OFX, ou CSV e Excel com data, descrição e valor |
 | B3, Movimentação e Posição | Excel (.xlsx) |
+| Qualquer banco, quando só há PDF | PDF com texto, com ou sem senha |
 
-PDF não é aceito. A importação foi testada com arquivos de exemplo que imitam os formatos de cada banco, e ainda falta conferir com arquivos reais.
+O PDF é lido no próprio aparelho, com o [pdf.js](https://mozilla.github.io/pdf.js/) da Mozilla (licença Apache 2.0). Cada banco desenha o PDF de um jeito, então confira a lista antes de lançar. OFX e CSV são mais certeiros.
+
+A importação foi testada com arquivos de exemplo que imitam os formatos de cada banco, e ainda falta conferir com arquivos reais.
 
 ## Privacidade
 
 - Os lançamentos e os arquivos importados não saem do aparelho.
-- O site acessa dois serviços de fora: o Banco Central, para saber a taxa do CDI, e o Google Fonts, para as letras. Nenhum deles recebe seus dados financeiros.
+- O site acessa dois serviços de fora: o Banco Central, para saber a taxa do CDI, e o Google Fonts, para as letras. Se o leitor de PDF não estiver junto do site, ele é baixado do jsDelivr. Nenhum deles recebe seus dados financeiros.
 
 ## Como o projeto é organizado
 

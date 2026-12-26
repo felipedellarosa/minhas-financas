@@ -9,7 +9,7 @@ const imp=async(f,src,save=true)=>{await V('#gastos');await p.click(nm=='pc'?'#i
 await p.goto('http://localhost:5996/');await w();
 await V('#contas');await p.click('#fixe');await w();await p.fill('#desc','Netflix');await p.fill('#val','44,90');await p.fill('#fdia','10');
 await p.locator('#pay label',{hasText:'Nubank'}).click();await p.click('#tsave');await w();
-await V('#gastos');await p.click(nm=='pc'?'#impt':'#mabre3');await w();await p.screenshot({path:`${P.fotos}/${nm}-1.png`});await sobe('ruim.csv');ok('ruim',/Não reconheci/.test(await p.innerText('#merr')));await sobe('x.pdf');ok('pdf',/PDF/.test(await p.innerText('#merr')));await sobe('nubank-fatura.csv');await p.screenshot({path:`${P.fotos}/${nm}-2.png`});await p.click('#mcan');
+await V('#gastos');await p.click(nm=='pc'?'#impt':'#mabre3');await w();await p.screenshot({path:`${P.fotos}/${nm}-1.png`});await sobe('ruim.csv');ok('ruim',/Não reconheci/.test(await p.innerText('#merr')));await sobe('nubank-fatura.csv');await p.screenshot({path:`${P.fotos}/${nm}-2.png`});await p.click('#mcan');
 let r=await imp('nubank-fatura.csv');if(nm=='pc')console.log(r[2],r[0],'\n '+r[1].join('\n '));let n=await N();ok('fatura 6 gastos',n.length==6&&n.every(x=>x.k=='out'&&x.card),n.length);ok('netflix ligada',n.some(x=>x.fx=='netflix'&&x.v==4490));
 const out=await p.innerText('#tout');ok('total mês 238,30',/238,30/.test(await p.textContent('#tout')),out);
 r=await imp('nubank-fatura.csv');ok('segunda vez nada',(await N()).length==6&&r[1].every(x=>x.startsWith('[ ]')),r[1].join('\n'));
