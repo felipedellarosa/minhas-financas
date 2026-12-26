@@ -11,6 +11,7 @@ Controle de gastos, cartões, contas fixas e investimentos, em português e sem 
 - **Mostra para onde foi o dinheiro.** Uma barra divide o mês por categoria, em vermelho, e deixa a sobra em verde.
 - **Organiza os gastos** em 16 categorias com subcategorias, com limite por categoria se você quiser.
 - **Separa por cartão.** Dá para ver Inter e Nubank juntos ou cada um por si.
+- **Divide o cartão por pessoa.** Se alguém mais usa seu cartão, a compra dela ganha uma cor, sai dos seus gastos e entra no que você tem para receber.
 - **Lança as contas fixas sozinho** todo mês, no cartão ou fora dele.
 - **Importa extrato e fatura** em OFX ou CSV. Você confere a lista antes de salvar, e o que já foi lançado vem desmarcado.
 - **Calcula quanto os investimentos rendem.** Cotas vezes rendimento por mês, e contas que rendem todo dia útil pelo CDI.
