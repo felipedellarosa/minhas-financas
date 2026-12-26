@@ -12,7 +12,7 @@ Controle de gastos, cartões, contas fixas e investimentos, em português e sem 
 - **Organiza os gastos** em 10 categorias, escolhidas por ícone, com limite por categoria se você quiser.
 - **Reconhece as marcas mais usadas**, como Spotify, Netflix, iFood e Uber, e mostra o ícone ao lado do gasto.
 - **Separa o vale** (VA e VR) do dinheiro do mês, com saldo próprio e o valor que cai todo mês.
-- **Separa por cartão.** Dá para ver Inter e Nubank juntos ou cada um por si.
+- **Separa por cartão.** Você adiciona os seus e vê todos juntos ou cada um por si, com a cor do banco.
 - **Divide o cartão por pessoa.** Se alguém mais usa seu cartão, a compra dela ganha uma cor, sai dos seus gastos e entra no que você tem para receber.
 - **Lança as contas fixas sozinho** todo mês, no cartão ou fora dele.
 - **Importa extrato e fatura** em OFX ou CSV. Você confere a lista antes de salvar, e o que já foi lançado vem desmarcado.

@@ -1,7 +1,7 @@
 // Cartão usado por mais de uma pessoa: marcar, separar dos gastos, cobrar, filtrar e importar.
 const P=require('./pagina');const {chromium}=require('playwright-core'),http=require('http'),fs=require('fs');
 (async()=>{const sv=http.createServer((q,r)=>{r.setHeader('content-type','text/html;charset=utf-8');r.end(fs.readFileSync(P.arquivo))}).listen(0),U='http://localhost:'+sv.address().port+'/',b=await chromium.launch({...P.navegador,args:['--no-sandbox']}),E=[];
-await Promise.all([['pc',1280,900],['cel',390,844]].map(async([nm,width,height])=>{const p=await(await b.newContext({viewport:{width,height},timezoneId:'America/Sao_Paulo'})).newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>E.push(e.message));
+await Promise.all([['pc',1280,900],['cel',390,844]].map(async([nm,width,height])=>{const p=await(await b.newContext({viewport:{width,height},timezoneId:'America/Sao_Paulo'})).newPage();await P.comCartoes(p);p.setDefaultTimeout(5000);p.on('pageerror',e=>E.push(e.message));
 const w=()=>p.waitForTimeout(250),V=async h=>{await p.evaluate(h=>{location.hash=h},h);await w()},T=q=>p.textContent(q),ok=(n,v,x='')=>console.log(v?'ok':'FALHA',nm,n,v?'':x),D=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('minhas-financas')||'{}')),tx=async()=>Object.entries(await D()).filter(([k])=>k.startsWith('t-')).map(x=>x[1]);
 const chip=(q,n)=>p.locator(q+' label',{hasText:n}).first().click(),largo=async n=>ok('sem estouro '+n,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 const novo=async(v,d,card,quem,nome)=>{await p.click('#add');await p.fill('#val',v);await p.fill('#desc',d);if(card)await chip('#pay',card);if(quem)await chip('#who',quem);if(nome)await p.fill('#wnew',nome)};
