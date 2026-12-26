@@ -1,0 +1,5 @@
+node_modules/
+site-login/
+testes/fotos/
+*.zip
+.env

@@ -1,0 +1,11 @@
+{
+  "name": "minhas-financas",
+  "private": true,
+  "description": "Controle de gastos, cartões, contas fixas e investimentos.",
+  "scripts": {
+    "start": "node local/servidor.js",
+    "montar": "python3 montar-site.py",
+    "testar": "node testes/importar.js && node testes/cdi.js && node testes/bot-pessoa.js"
+  },
+  "devDependencies": { "playwright-core": "^1.50.0" }
+}

@@ -1,0 +1,84 @@
+# Minhas finanças
+
+Controle de gastos, cartões, contas fixas e investimentos, em português e sem cadastro. Funciona no computador e no celular, e os dados ficam só no aparelho de quem usa.
+
+![Tela inicial, com o que sobrou no mês e a barra que mostra para onde foi o dinheiro](docs/inicio.png)
+
+## O que ele faz
+
+- **Mostra para onde foi o dinheiro.** Uma barra divide o mês por categoria, em vermelho, e deixa a sobra em verde.
+- **Organiza os gastos** em 16 categorias com subcategorias, com limite por categoria se você quiser.
+- **Separa por cartão.** Dá para ver Inter e Nubank juntos ou cada um por si.
+- **Lança as contas fixas sozinho** todo mês, no cartão ou fora dele.
+- **Importa extrato e fatura** em OFX ou CSV. Você confere a lista antes de salvar, e o que já foi lançado vem desmarcado.
+- **Calcula quanto os investimentos rendem.** Cotas vezes rendimento por mês, e contas que rendem todo dia útil pelo CDI.
+- **Importa a carteira da B3**, pelas planilhas Movimentação e Posição.
+- **Faz backup** em um arquivo, que você restaura em outro aparelho.
+
+| Importar a fatura | Investimentos |
+|---|---|
+| ![Tela de conferência da fatura importada](docs/importar.png) | ![Tela de investimentos](docs/investimentos.png) |
+
+| Tema claro | No celular |
+|---|---|
+| ![Tela inicial no tema claro](docs/claro.png) | <img src="docs/celular.png" alt="Aba Gastos no celular" width="260"> |
+
+Os números das imagens são de exemplo.
+
+## Como abrir no computador
+
+Você precisa do [Node.js](https://nodejs.org).
+
+1. Baixe o projeto (botão **Code**, depois **Download ZIP**) e extraia a pasta.
+2. No Windows, abra `local/abrir-site.bat`. Em outros sistemas, rode `npm start`.
+3. Acesse http://localhost:5500.
+
+Os dados ficam no navegador. Limpar os dados do navegador apaga tudo, então baixe um backup em **Ajustar** de vez em quando.
+
+## Que arquivos ele importa
+
+| Origem | Formato |
+|---|---|
+| Nubank, conta e fatura | CSV ou OFX |
+| Inter, conta e fatura | CSV ou OFX |
+| Mercado Pago, conta | CSV |
+| Outros bancos | OFX, ou CSV com data, descrição e valor |
+| B3, Movimentação e Posição | Excel (.xlsx) |
+
+PDF não é aceito. A importação foi testada com arquivos de exemplo que imitam os formatos de cada banco, e ainda falta conferir com arquivos reais.
+
+## Privacidade
+
+- Os lançamentos e os arquivos importados não saem do aparelho.
+- O site acessa dois serviços de fora: o Banco Central, para saber a taxa do CDI, e o Google Fonts, para as letras. Nenhum deles recebe seus dados financeiros.
+
+## Como o projeto é organizado
+
+| Pasta ou arquivo | O que é |
+|---|---|
+| `index.html` | O aplicativo inteiro: telas, estilos e código. É aqui que se mexe. |
+| `local.js`, `backup.js` | Salvam os dados no navegador e fazem o backup. |
+| `montar-site.py` | Gera a pasta `site/`. |
+| `site/` | O site pronto para publicar. |
+| `local/` | Liga o site no próprio computador. |
+| `login/` | Versão opcional com contas, usando Supabase. Ainda não foi ligada a um banco real. |
+| `testes/` | Um robô que usa o site como uma pessoa, no tamanho de PC e de celular. |
+
+Depois de mudar o `index.html`, rode:
+
+```sh
+python3 montar-site.py
+```
+
+Para testar (precisa do Google Chrome instalado):
+
+```sh
+npm install
+npm run testar
+```
+
+## Próximos passos
+
+- [ ] Publicar o site
+- [ ] Deixar instalável no celular e no computador
+- [ ] Testar a importação com arquivos reais de cada banco

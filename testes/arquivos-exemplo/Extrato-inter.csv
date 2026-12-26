@@ -1,0 +1,8 @@
+ Extrato Conta Corrente 
+Conta ;1234567
+Período ;01/12/2026 a 26/12/2026
+Saldo ;1.234,56
+
+Data Lançamento;Histórico;Descrição;Valor;Saldo
+10/12/2026;Pix enviado;Farmácia Central;-1.034,56;200,00
+11/12/2026;Pix recebido;João;150,00;350,00
