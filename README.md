@@ -9,7 +9,8 @@ Controle de gastos, cartões, contas fixas e investimentos, em português e sem 
 ## O que ele faz
 
 - **Mostra para onde foi o dinheiro.** Uma barra divide o mês por categoria, em vermelho, e deixa a sobra em verde.
-- **Organiza os gastos** em 16 categorias com subcategorias, com limite por categoria se você quiser.
+- **Organiza os gastos** em 10 categorias, escolhidas por ícone, com limite por categoria se você quiser.
+- **Reconhece as marcas mais usadas**, como Spotify, Netflix, iFood e Uber, e mostra o ícone ao lado do gasto.
 - **Separa por cartão.** Dá para ver Inter e Nubank juntos ou cada um por si.
 - **Divide o cartão por pessoa.** Se alguém mais usa seu cartão, a compra dela ganha uma cor, sai dos seus gastos e entra no que você tem para receber.
 - **Lança as contas fixas sozinho** todo mês, no cartão ou fora dele.
