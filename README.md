@@ -25,15 +25,15 @@ Controle de gastos, cartões, contas fixas e investimentos, em português e sem 
 |---|---|
 | ![Tela inicial no tema claro](docs/claro.png) | <img src="docs/celular.png" alt="Aba Gastos no celular" width="260"> |
 
-Os números das imagens são de exemplo.
+Os números das imagens são inventados. O site começa vazio.
 
 ## Como instalar
 
-Abra o site e instale como aplicativo. Ele ganha ícone, abre em janela própria e funciona sem internet.
+Abra o site e clique em **Instalar**, no aviso que aparece no topo. Ele ganha ícone, abre em janela própria e funciona sem internet.
 
 - **iPhone:** no Safari, toque em Compartilhar, depois em **Adicionar à Tela de Início**.
 - **Android:** no Chrome, abra o menu e toque em **Instalar app**.
-- **Computador:** no Chrome ou no Edge, clique no ícone de instalar na barra de endereço, ou em **Ajustar** e **Instalar**.
+- **Computador:** no Chrome ou no Edge, clique em **Instalar** no topo da tela, ou no ícone de instalar na barra de endereço.
 
 Cada aparelho guarda os próprios dados. Para levar de um para outro, use o backup em **Ajustar**.
 

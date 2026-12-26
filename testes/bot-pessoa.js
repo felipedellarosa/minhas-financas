@@ -9,7 +9,7 @@ await p.goto(U);await w();await p.waitForTimeout(700);await foto('inicio');
 log.push(`altura ${await p.evaluate(()=>(document.documentElement.scrollHeight/innerHeight).toFixed(1))} telas, ${await p.evaluate(()=>[...document.querySelectorAll('main *')].filter(e=>!e.children.length&&/R\$|%/.test(e.textContent)&&e.checkVisibility()).length)} números na tela`);
 if(novo)for(const[n,f]of[['Gastos','gastos'],['Contas','contas'],['Investimentos','inv']]){await aba(n);await p.waitForTimeout(600);await foto(f);deve(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'estouro '+n)}
 if(novo)await aba('Início');
-await passo('começar do zero',()=>btn('Começar do zero'));
+await passo('começa vazio',async()=>{deve(/vazio/.test(await p.innerText('#note')),'sem aviso');deve(/0,00/.test(await p.textContent('#tout')),'tem gasto')});
 await passo('salário',async()=>{await btn(/^Novo/);await chip('.seg','Entrada');await p.fill('#val','3000');await p.fill('#desc','Salário');await btn('Salvar');deve(/3\.000/.test(await p.textContent('#tin')),'não entrou')});
 await passo('mercado no Nubank',async()=>{await btn(/^Novo/);await p.fill('#val','250,90');await p.locator('#desc').pressSequentially('Supermercado do mês');if(novo)deve(await p.inputValue('#cat')=='mercado','não sugeriu a categoria');else{await p.selectOption('#cat','mercado');cl++}await chip('#pay','Nubank');if(novo)await foto('form');await btn('Salvar')});
 await passo('padaria no dinheiro',async()=>{await btn(/^Novo/);await p.fill('#val','12');await p.locator('#desc').pressSequentially('Padaria');await btn('Salvar')});
