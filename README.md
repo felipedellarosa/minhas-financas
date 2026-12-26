@@ -4,6 +4,8 @@ Controle de gastos, cartões, contas fixas e investimentos, em português e sem 
 
 ![Tela inicial, com o que sobrou no mês e a barra que mostra para onde foi o dinheiro](docs/inicio.png)
 
+**Abrir o site: https://felipedellarosa.github.io/minhas-financas/**
+
 ## O que ele faz
 
 - **Mostra para onde foi o dinheiro.** Uma barra divide o mês por categoria, em vermelho, e deixa a sobra em verde.
@@ -25,7 +27,17 @@ Controle de gastos, cartões, contas fixas e investimentos, em português e sem 
 
 Os números das imagens são de exemplo.
 
-## Como abrir no computador
+## Como instalar
+
+Abra o site e instale como aplicativo. Ele ganha ícone, abre em janela própria e funciona sem internet.
+
+- **iPhone:** no Safari, toque em Compartilhar, depois em **Adicionar à Tela de Início**.
+- **Android:** no Chrome, abra o menu e toque em **Instalar app**.
+- **Computador:** no Chrome ou no Edge, clique no ícone de instalar na barra de endereço, ou em **Ajustar** e **Instalar**.
+
+Cada aparelho guarda os próprios dados. Para levar de um para outro, use o backup em **Ajustar**.
+
+## Como abrir sem publicar, no próprio computador
 
 Você precisa do [Node.js](https://nodejs.org).
 
@@ -58,8 +70,9 @@ PDF não é aceito. A importação foi testada com arquivos de exemplo que imita
 |---|---|
 | `index.html` | O aplicativo inteiro: telas, estilos e código. É aqui que se mexe. |
 | `local.js`, `backup.js` | Salvam os dados no navegador e fazem o backup. |
+| `app/` | Ícones e o que permite instalar e usar sem internet. |
 | `montar-site.py` | Gera a pasta `site/`. |
-| `site/` | O site pronto para publicar. |
+| `site/` | O site pronto. A cada envio para a `main`, o GitHub publica esta pasta. |
 | `local/` | Liga o site no próprio computador. |
 | `login/` | Versão opcional com contas, usando Supabase. Ainda não foi ligada a um banco real. |
 | `testes/` | Um robô que usa o site como uma pessoa, no tamanho de PC e de celular. |
@@ -79,6 +92,4 @@ npm run testar
 
 ## Próximos passos
 
-- [ ] Publicar o site
-- [ ] Deixar instalável no celular e no computador
 - [ ] Testar a importação com arquivos reais de cada banco

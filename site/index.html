@@ -4,6 +4,11 @@
 <meta name="description" content="Controle de gastos e investimentos.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icone.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Finanças">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#050606">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -208,6 +213,7 @@ nav{order:0;flex:1;flex-direction:column;gap:4px;border:0}nav a{padding:0 12px;b
 <p class="err" id="merr" role="alert"></p><div class="row foot"><button type="button" class="plain" id="mvolta">Outro arquivo</button><button type="button" id="mcan">Cancelar</button><button class="go" id="msave">Lançar</button></div></form></dialog>
 <dialog id="da" aria-labelledby="dah"><h2 id="dah">Aparência</h2><h3>Tema</h3><div class="pal" id="pt"></div><h3>Fonte</h3><div class="pal" id="pf"></div><p class="hint" style="margin:16px 0 0">A escolha fica salva neste aparelho.</p><div class="row foot"><button class="go" id="aok">Pronto</button></div></dialog>
 <script src="local.js"></script>
+<script src="instalar.js"></script>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Desfazer</button></div>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
