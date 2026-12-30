@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node local/servidor.js",
     "montar": "python3 montar-site.py",
-    "testar": "node testes/importar.js && node testes/pdf.js && node testes/pessoas.js && node testes/categorias.js && node testes/cartoes.js && node testes/fechamento.js && node testes/vale.js && node testes/valores.js && node testes/parcelas.js && node testes/filtros.js && node testes/graficos.js && node testes/cdi.js && node testes/bot-pessoa.js"
+    "testar": "node testes/importar.js && node testes/pdf.js && node testes/pessoas.js && node testes/categorias.js && node testes/cartoes.js && node testes/fechamento.js && node testes/estorno.js && node testes/vale.js && node testes/valores.js && node testes/parcelas.js && node testes/filtros.js && node testes/graficos.js && node testes/cdi.js && node testes/bot-pessoa.js"
   },
   "devDependencies": { "playwright-core": "^1.50.0" }
 }
