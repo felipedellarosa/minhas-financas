@@ -689,6 +689,8 @@ const route=()=>{const v=qual(),muda=v!=view;view=v;draw();if(muda)scrollTo(0,0)
 function config(){palette();$('pz').innerHTML=[[1,'Normal'],[1.12,'Grande'],[1.25,'Maior']].map(([z,n])=>`<button type="button" data-z="${z}" aria-pressed="${aj.z==z}">${n}</button>`).join('');$('a-oc').checked=aj.oc;$('a-campos').checked=aj.campos;$('oa').value=aj.ini;
 $('ob').innerHTML=Object.entries(BL).map(([k,n])=>`<label class="tk"><input type="checkbox" id="o-${k}" data-b="${k}" ${aj.b.includes(k)?'checked':''}>${n}</label>`).join('');
 $('a-card').innerHTML='<option value="">Pix, débito ou dinheiro</option>'+conf().cards.map(opt).join('');$('a-card').value=conf().cards.some(c=>c.id==aj.card)?aj.card:'';$('versao').textContent='Versão de '+VERSAO+'. No computador, a tecla N abre um lançamento e as setas trocam o mês.'}
+// O app do Claude não deixa baixar arquivos, então a planilha só aparece no site.
+document.querySelector('[data-x=csv]').hidden=!window.GUARDAR;
 const VERSAO='2 de janeiro de 2027';
 $('pz').onclick=e=>{const z=+e.target.dataset.z;if(!z)return;muda1({z});letra();draw();$('pz').querySelector('[aria-pressed=true]').focus()};
 $('a-oc').onchange=e=>{muda1({oc:e.target.checked});draw()};$('olho').onclick=()=>{muda1({oc:!aj.oc});draw()};
