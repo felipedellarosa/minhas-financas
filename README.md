@@ -13,6 +13,7 @@ Controle de gastos, cartões, contas fixas e investimentos, em português e sem 
 - **Organiza os gastos** em 10 categorias, escolhidas por ícone, com limite por categoria se você quiser.
 - **Reconhece as marcas mais usadas**, como Spotify, Netflix, iFood e Uber, e mostra o ícone ao lado do gasto.
 - **Separa o vale** (VA e VR) do dinheiro do mês, com saldo próprio e o valor que cai todo mês.
+- **Leva a sobra para o mês seguinte.** E deixa atualizar quanto você tem na conta sem lançar nada: as faturas que ainda vão vencer continuam descontadas.
 - **Separa por cartão.** Você adiciona os seus e vê todos juntos ou cada um por si, com a cor do banco.
 - **Respeita o dia que o cartão fecha.** Compra feita no dia do fechamento, ou depois, conta no mês seguinte. O site também mostra o limite disponível, com as parcelas futuras já descontadas.
 - **Estorno de compra.** Total ou de uma parte. O valor volta para o limite e abate da fatura do mês em que caiu.
