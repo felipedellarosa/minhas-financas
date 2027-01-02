@@ -8,6 +8,7 @@ Controle de gastos, cartões, contas fixas e investimentos, em português e sem 
 
 ## O que ele faz
 
+- **Mostra pouca coisa por vez.** O Início tem só o que sobrou, a barra e os últimos lançamentos. Gastos e Contas são divididos em abas.
 - **Mostra para onde foi o dinheiro.** Uma barra divide o mês por categoria, em vermelho, e deixa a sobra em verde.
 - **Organiza os gastos** em 10 categorias, escolhidas por ícone, com limite por categoria se você quiser.
 - **Reconhece as marcas mais usadas**, como Spotify, Netflix, iFood e Uber, e mostra o ícone ao lado do gasto.
@@ -20,15 +21,18 @@ Controle de gastos, cartões, contas fixas e investimentos, em português e sem 
 - **Importa extrato e fatura** em PDF, OFX, CSV ou Excel. Você confere a lista antes de salvar, e o que já foi lançado vem desmarcado.
 - **Calcula quanto os investimentos rendem.** Cotas vezes rendimento por mês, e contas que rendem todo dia útil pelo CDI.
 - **Importa a carteira da B3**, pelas planilhas Movimentação e Posição.
+- **Ajuda quando algo dá errado.** Em Configurações, "Resolver um problema" devolve o que foi excluído, acha gasto repetido, acerta a fatura com o banco, troca vários lançamentos de uma vez e confere seus dados.
+- **Fica do seu jeito.** Tema, tamanho das letras, tela inicial, cartão que já vem marcado, o que aparece no Início e um botão para esconder os valores.
+- **Exporta uma planilha** com todos os lançamentos.
 - **Faz backup** em um arquivo, que você restaura em outro aparelho.
 
 | Importar a fatura | Investimentos |
 |---|---|
 | ![Tela de conferência da fatura importada](docs/importar.png) | ![Tela de investimentos](docs/investimentos.png) |
 
-| Tema claro | No celular |
-|---|---|
-| ![Tela inicial no tema claro](docs/claro.png) | <img src="docs/celular.png" alt="Aba Gastos no celular" width="260"> |
+| Tema claro | No celular | Configurações |
+|---|---|---|
+| ![Tela inicial no tema claro](docs/claro.png) | <img src="docs/celular.png" alt="Início no celular" width="220"> | <img src="docs/configuracoes.png" alt="Configurações no celular, com cinco grupos" width="220"> |
 
 Os números das imagens são inventados. O site começa vazio.
 
@@ -40,7 +44,7 @@ Abra o site e clique em **Instalar**, no aviso que aparece no topo. Ele ganha í
 - **Android:** no Chrome, abra o menu e toque em **Instalar app**.
 - **Computador:** no Chrome ou no Edge, clique em **Instalar** no topo da tela, ou no ícone de instalar na barra de endereço.
 
-Cada aparelho guarda os próprios dados. Para levar de um para outro, use o backup em **Ajustar**.
+Cada aparelho guarda os próprios dados. Para levar de um para outro, use o backup em **Configurações**, no grupo Meus dados.
 
 ## Como abrir sem publicar, no próprio computador
 
@@ -50,7 +54,7 @@ Você precisa do [Node.js](https://nodejs.org).
 2. No Windows, abra `local/abrir-site.bat`. Em outros sistemas, rode `npm start`.
 3. Acesse http://localhost:5500.
 
-Os dados ficam no navegador. Limpar os dados do navegador apaga tudo, então baixe um backup em **Ajustar** de vez em quando.
+Os dados ficam no navegador. Limpar os dados do navegador apaga tudo, então baixe um backup em **Configurações** de vez em quando.
 
 ## Que arquivos ele importa
 

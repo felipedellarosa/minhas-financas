@@ -1,4 +1,4 @@
-// Instalar como aplicativo: registra o modo sem internet e oferece "Instalar" no Início e em "Ajustar".
+// Instalar como aplicativo: registra o modo sem internet e oferece "Instalar" no Início, enquanto está vazio, e em Configurações, Ajuda.
 {const UA=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(UA)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,cel=iOS||/Android/.test(UA),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,rede=location.protocol=='https:',NAO='instalar-depois';let pede=null,feito=false;
 if('serviceWorker'in navigator&&rede){navigator.serviceWorker.register('sw.js').catch(()=>{});if(app)navigator.storage?.persist?.().catch(()=>{})}
 // Quando o navegador não oferece o botão pronto, explica onde fica no menu dele.
@@ -10,6 +10,6 @@ addEventListener('DOMContentLoaded',()=>{const $=i=>document.getElementById(i);
 // O iPhone deixa cinza os arquivos .ofx quando a lista de tipos é fechada.
 if(iOS)$('mfile').removeAttribute('accept');
 $('note').insertAdjacentHTML('afterend',`<div id="inst" hidden><style>#inst{margin-top:14px;padding:14px;border:1px solid var(--g1);border-radius:10px;font-size:15px}#inst p{margin:0}#inst .row{flex-wrap:wrap;gap:8px 16px}#inst .row>p{flex:1 1 240px}.como{margin-top:10px!important;color:var(--soft)}@media(min-width:1100px){#inst{margin:14px 0 0}}</style><div class="row"><p><b>Instale no seu ${cel?'celular':'computador'}.</b> Ele ganha ícone e janela própria.</p><button type="button" class="go ipede">Instalar</button><button type="button" class="plain" id="idepois">Agora não</button></div><p class="como" role="status"></p></div>`);
-$('cerr').insertAdjacentHTML('beforebegin','<div id="instala" hidden><h3>Usar como aplicativo</h3><p class="hint" style="margin-top:0">Ele ganha ícone e janela própria, e abre mesmo sem internet.</p><button type="button" class="ipede">Instalar</button><p class="como" role="status"></p></div>');
+$('xins').insertAdjacentHTML('beforeend','<div id="instala" hidden><h3>Usar como aplicativo</h3><p class="hint" style="margin-top:0">Ele ganha ícone e janela própria, e abre mesmo sem internet.</p><button type="button" class="ipede">Instalar</button><p class="como" role="status"></p></div>');
 document.querySelectorAll('.ipede').forEach(b=>b.onclick=async()=>{const p=pede;if(p){pede=null;await p.prompt();const r=await p.userChoice?.catch(()=>{});if(r?.outcome=='accepted')feito=true;mostra()}else b.closest('#inst,#instala').querySelector('.como').textContent=como});
 $('idepois').onclick=()=>{try{localStorage.setItem(NAO,'1')}catch{}mostra()};mostra()})}
